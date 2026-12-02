@@ -1,3 +1,4 @@
+import {BrowserModel} from './browser-model.js';
 import {knowledge,retrieve,classify,estimate,decide,seed} from './core.js';
 const $ = id => document.getElementById(id);
 const state = {items:seed.map(x=>({...x})),queries:0,events:[],next:1046};
@@ -17,9 +18,62 @@ function renderAudit(){const list=$('audit-list');list.replaceChildren();for(con
 function render(){renderMetrics();renderQueue();}
 $('status-filter').addEventListener('change',renderQueue);
 $('request-form').addEventListener('submit',event=>{event.preventDefault();const text=$('request-text').value.trim();if(!text){toast('Descreva uma solicitação fictícia.');return;}const result=classify(text);const item={id:`REQ-${state.next++}`,text,...result,status:'Pendente'};state.items.unshift(item);log(`${item.id}: triagem por regras para ${result.department}.`);$('status-filter').value='all';$('request-form').reset();render();toast('Solicitação adicionada para revisão.');});
-$('assistant-mode').addEventListener('change',()=>{$('mode-note').textContent=document.querySelector('[name=mode]:checked').value==='demo'?'A demo recupera trechos escritos previamente; não usa um modelo de IA.':'Requer backend em 127.0.0.1:8001 e Ollama instalado. A pergunta será enviada ao backend local. O modo local funciona somente quando esta página também estiver em localhost.';});
+const model=new BrowserModel(progress=>{
+  if(progress.status==='progress' && Number.isFinite(progress.progress)){
+    $('model-progress').hidden=false;$('model-progress').value=progress.progress;
+    $('model-status').textContent=`Baixando ${progress.file}: ${Math.round(progress.progress)}% deste arquivo.`;
+  }else if(progress.status==='done'){
+    $('model-status').textContent='Preparando o modelo no navegador…';$('model-progress').hidden=true;
+  }
+});
+let loading=false;
+let asking=false;
+function modelControls(){
+  $('load-model').disabled=loading||model.ready;
+  $('load-model').textContent=model.ready?'IA carregada ✓':'Carregar IA no navegador ↓';
+  $('stop-model').hidden=!loading&&!model.ready&&!asking;
+  $('stop-model').textContent=loading?'Cancelar carregamento':'Descarregar IA';
+}
+$('load-model').addEventListener('click',async()=>{
+  if(loading||model.ready)return;
+  loading=true;modelControls();$('model-status').textContent='Carregando arquivos da IA. A primeira utilização pode levar alguns minutos…';
+  try{await model.load();$('model-status').textContent='IA pronta. Processamento neste navegador, sem servidor de inferência.';log('Modelo de busca semântica carregado no navegador.');}
+  catch(error){$('model-status').textContent=error.message;log('Modelo no navegador não carregado.');}
+  finally{loading=false;$('model-progress').hidden=true;modelControls();}
+});
+$('stop-model').addEventListener('click',()=>{model.stop();$('model-status').textContent='IA descarregada. Arquivos baixados podem permanecer no cache do navegador.';modelControls();});
+$('assistant-mode').addEventListener('change',()=>{
+  const browser=document.querySelector('[name=mode]:checked').value==='browser';
+  $('model-panel').hidden=!browser;
+  $('mode-note').textContent=browser?'IA real para localizar procedimentos por significado. Não gera respostas livres e não depende de um computador servidor.':'A demo recupera trechos escritos previamente por palavras-chave; não usa um modelo de IA.';
+  $('answer').replaceChildren(el('p','Faça uma nova consulta para usar o modo selecionado.'));
+});
 document.querySelectorAll('[data-question]').forEach(button=>button.addEventListener('click',()=>{$('question').value=button.dataset.question;$('question').focus();}));
-$('ask-form').addEventListener('submit',async event=>{event.preventDefault();const question=$('question').value.trim();if(!question){toast('Escreva uma pergunta.');return;}const mode=document.querySelector('[name=mode]:checked').value;const answer=$('answer');const button=$('ask-button');button.disabled=true;answer.replaceChildren(el('p','Consultando procedimentos…'));try{let docs=retrieve(question),response='';if(mode==='local'){if(!['127.0.0.1','localhost'].includes(location.hostname))throw new Error('Para usar o modelo local, abra esta demonstração em localhost.');const result=await fetch('http://127.0.0.1:8001/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question}),signal:AbortSignal.timeout(65000)});if(!result.ok)throw new Error('Backend indisponível ou Ollama não configurado. Confira o README.');const data=await result.json();response=data.answer;docs=data.sources;answer.replaceChildren(el('span',data.mode==='ollama'?'Ollama · resposta gerada':'Resposta de escopo · sem inferência','badge'));}else{answer.replaceChildren(el('span','Consulta por palavras-chave · sem IA generativa','badge'));response=docs.length?docs.map(doc=>doc.text).join('\n\n'):'Não encontrei um procedimento compatível. Reformule a pergunta ou encaminhe para revisão humana. Não vou inventar uma orientação.';}if(mode==='local')answer.append(el('p','Resposta automática: revise o texto contra as fontes. O modelo pode acrescentar informações não sustentadas.','model-warning'));answer.append(el('h3','Orientação administrativa'),el('p',response));if(docs.length){const sources=el('div',undefined,'source');sources.append(el('strong','Fontes recuperadas (procedimentos fictícios)'));for(const doc of docs)sources.append(el('p',`${doc.id} · ${doc.title}`));answer.append(sources);}state.queries++;log(`Consulta concluída: ${mode==='demo'?'busca por palavras-chave':'backend local'}; ${docs.length} fonte(s).`);renderMetrics();}catch(error){answer.replaceChildren(el('h3','Não foi possível concluir'),el('p',error.message==='Failed to fetch'?'Não foi possível acessar o backend local. Confira a instalação no README ou selecione o modo demo.':error.message));log('Consulta local não concluída. Nenhuma resposta foi simulada como inferência.');}finally{button.disabled=false;}});
+$('ask-form').addEventListener('submit',async event=>{
+  event.preventDefault();const question=$('question').value.trim();if(!question){toast('Escreva uma pergunta.');return;}
+  const mode=document.querySelector('[name=mode]:checked').value;
+  const answer=$('answer');const button=$('ask-button');asking=true;button.disabled=true;
+  document.querySelectorAll('[name=mode]').forEach(input=>input.disabled=true);
+  answer.replaceChildren(el('p','Consultando procedimentos…'));
+  try{
+    let docs,label;
+    const clinical=classify(question).rule==='guardrail-clinico';
+    if(clinical){docs=[knowledge[4]];label='Limite de escopo · sem inferência';}
+    else if(mode==='browser'){
+      const result=await model.search(question);docs=result.sources;label='IA no navegador · busca semântica';
+    }else{docs=retrieve(question);label='Consulta por palavras-chave · sem IA generativa';}
+    answer.replaceChildren(el('span',label,'badge'));
+    answer.append(el('h3',docs.length?'Procedimento encontrado':'Revisão humana necessária'));
+    answer.append(el('p',docs.length?docs.map(doc=>doc.text).join('\n\n'):'Não encontrei um procedimento com correspondência suficiente. Reformule a pergunta ou encaminhe para revisão humana.'));
+    if(mode==='browser'&&!clinical)answer.append(el('p',docs.length?'A IA selecionou o procedimento; o texto acima é reproduzido da fonte. A correspondência pode estar errada: confira o documento.':'A consulta por significado não selecionou uma fonte. Nenhuma orientação foi inventada.','footnote'));
+    if(docs.length){
+      const sources=el('div',undefined,'source');sources.append(el('strong','Fontes recuperadas (procedimentos fictícios)'));
+      for(const doc of docs)sources.append(el('p',`${doc.id} · ${doc.title}`));answer.append(sources);
+    }
+    state.queries++;log(`Consulta concluída: ${clinical?'limite de escopo':mode==='browser'?'IA no navegador':'busca por palavras-chave'}; ${docs.length} fonte(s).`);renderMetrics();
+  }catch(error){answer.replaceChildren(el('h3','Não foi possível concluir'),el('p',error.message));log('Consulta não concluída. O modo escolhido não foi substituído silenciosamente.');}
+  finally{asking=false;button.disabled=false;document.querySelectorAll('[name=mode]').forEach(input=>input.disabled=false);modelControls();}
+});
 function calculate(event){event?.preventDefault();if(!$('impact-form').checkValidity())return;const values={volume:Number($('volume').value),manualMinutes:Number($('manual').value),assistedMinutes:Number($('assisted').value),hourlyCost:Number($('cost').value)};const result=estimate(values);$('impact-hours').textContent=`${number.format(result.hours)} h`;$('impact-value').textContent=money.format(result.value);$('impact-warning').textContent=values.assistedMinutes>values.manualMinutes?'O processo assistido ficou mais lento neste cenário. A capacidade liberada foi limitada a zero.':'';if(event){log('Cenário hipotético recalculado pelo usuário.');toast('Cenário atualizado.');}}
 $('impact-form').addEventListener('submit',calculate);calculate();
 function exportSession(){log('Exportação da sessão solicitada.');const payload={project:'ClinicOps AI',synthetic:true,exportedAt:new Date().toISOString(),items:state.items,queries:state.queries,events:state.events};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const link=el('a');link.href=url;link.download='clinicops-sessao-sintetica.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Sessão exportada em JSON.');}

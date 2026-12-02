@@ -31,10 +31,26 @@ try{
     await page.locator('#question').fill('astronomia e galáxias');await page.locator('#ask-button').click();
     assert.match(await page.locator('#answer').textContent(),/Não encontrei/);
   });
-  await check('assistente local: erro de conexão é explícito',async()=>{
-    await page.route('http://127.0.0.1:8001/api/chat',route=>route.abort());
-    await page.locator('[name=mode][value=local]').check();await page.locator('#question').fill('remarcar consulta');await page.locator('#ask-button').click();
+  await check('IA no navegador: exige carregamento explícito, sem fallback silencioso',async()=>{
+    await page.locator('[name=mode][value=browser]').check();
+    await page.locator('#question').fill('remarcar consulta');await page.locator('#ask-button').click();
     await page.getByRole('heading',{name:'Não foi possível concluir'}).waitFor();
+    assert.match(await page.locator('#answer').textContent(),/Carregar IA no navegador/);
+  });
+  await check('IA no navegador: falha de download permite nova tentativa',async()=>{
+    await page.route('https://cdn.jsdelivr.net/**',route=>route.abort());
+    await page.locator('#load-model').click();
+    await page.waitForFunction(()=>!document.getElementById('load-model').disabled);
+    assert.match(await page.locator('#model-status').textContent(),/Não foi possível|não conseguiu/);
+    await page.unroute('https://cdn.jsdelivr.net/**');
+  });
+  await check('IA no navegador: cancelamento interrompe carregamento',async()=>{
+    await page.route('https://cdn.jsdelivr.net/**',route=>route.fulfill({contentType:'application/javascript',body:'await new Promise(()=>{});'}));
+    await page.locator('#load-model').click();await page.locator('#stop-model').click();
+    await page.waitForFunction(()=>!document.getElementById('load-model').disabled);
+    assert.match(await page.locator('#model-status').textContent(),/interrompida|descarregada/);
+    await page.unroute('https://cdn.jsdelivr.net/**');
+    await page.locator('[name=mode][value=demo]').check();
   });
   await check('fila: aprovação, rejeição e atualização dos contadores',async()=>{
     await page.locator('[data-page=queue]').click();await page.getByRole('button',{name:'Aprovar REQ-1041',exact:true}).click();

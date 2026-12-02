@@ -19,3 +19,7 @@ A demonstração mantém o nome profissional do autor de forma intencional. As U
 ## Limites
 
 Revisão de conteúdo e busca por padrões não constituem garantia absoluta de ausência de segredo. Esta verificação não é auditoria de segurança de produção nem análise de vulnerabilidades de dependências. A publicação preserva as limitações funcionais já documentadas em `VALIDATION.md`.
+
+## Atualização de IA no navegador
+
+Os novos módulos, testes, documentos e relatórios da busca semântica foram revisados antes da atualização pública. Não incluem credenciais nem dados de pacientes. A evidência de inferência contém somente perguntas fictícias, rankings e resultados. As capturas mostram apenas a aplicação. Runtime e pesos serão baixados pelo visitante após ação explícita; o texto da pergunta não compõe requisições de download. Não existe chamada a loopback ou a API de inferência nos novos módulos públicos. Dependências de desenvolvimento, ambiente Python e cache do modelo permanecem fora do envio.

@@ -23,3 +23,15 @@ Foi encontrado um serviço Ollama já instalado. Uma pergunta sintética foi env
 **Limitação observada:** o modelo acrescentou passos de interface (nomes de botões e telas) que não existiam no documento recuperado e não citou o ID na resposta. Isso valida a conexão, não a fidelidade da geração. A interface exibe aviso de revisão das respostas locais. Os documentos recuperados não comprovam que toda afirmação do modelo esteja sustentada. O modo demo recupera texto sem geração e permanece o modo padrão.
 
 O teste usa a busca lexical como contexto; não é um sistema de embeddings. Os guardrails são simples e incompletos. Não há autenticação, persistência ou autorização para operar sistemas reais. Não se alega segurança de produção nem conformidade regulatória.
+
+## Atualização: IA no navegador — 02/12/2026
+
+A interface passou a usar busca semântica opcional com `Xenova/multilingual-e5-small` q8, em Web Worker com CPU/WASM. Não há mais opção de conexão a backend na interface pública. O código Python permanece como experimento histórico.
+
+O teste com modelo real (`npm run test:model`) carregou os arquivos e consultou 12 perguntas sintéticas em português. Foram selecionadas as fontes esperadas em 6 consultas; 2 perguntas válidas foram recusadas por correspondência insuficiente; 4 consultas ambíguas ou fora do escopo foram recusadas. Nenhuma fonte incorreta foi apresentada nessa amostra. O teste admite explicitamente a abstenção nos dois casos difíceis; isso não equivale a 100% de acerto. Os limiares foram ajustados usando esses exemplos, portanto a amostra é exploratória e não uma avaliação independente.
+
+O teste também confirmou: nenhuma requisição externa antes do clique de carregar; consultas sem novas requisições após inicialização; requisições de download somente GET, sem corpo de perguntas; descarregamento do worker. O primeiro carregamento no ambiente de teste ficou em aproximadamente 10 segundos. Esse tempo não deve ser generalizado para outros aparelhos ou conexões.
+
+Resultados completos e rankings em `browser-ai-results.json`, incluindo as recusas. Captura da interface em `browser-ai.png`. A similaridade não é probabilidade de correção. Exemplos de assuntos externos são usados como referências negativas no mesmo modelo; isso não constitui detecção completa de assunto desconhecido.
+
+A suíte de lógica foi ampliada para 15 testes, incluindo ranqueamento, abstenção e vetores inválidos. A suíte de interface foi ampliada para 12 verificações, incluindo erro de download, tentativa sem modelo e cancelamento. A alternativa por palavras-chave continua disponível. Somente Chromium foi validado com modelo real; não há garantia para todo navegador ou celular.

@@ -1,0 +1,567 @@
+{
+  "model": "Xenova/multilingual-e5-small",
+  "runtime": "Transformers.js 3.8.1 / WASM / q8",
+  "loadMs": 9596,
+  "results": [
+    {
+      "question": "Como remarcar uma consulta?",
+      "expected": "POP-01",
+      "allowAbstain": false,
+      "actual": "POP-01",
+      "ms": 66,
+      "ranking": [
+        {
+          "id": "POP-01",
+          "score": 0.8927116273407302
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.8422340641015779
+        },
+        {
+          "id": "OUT-FOOD",
+          "score": 0.8420658167149518
+        },
+        {
+          "id": "OUT-PARK",
+          "score": 0.8420018149675998
+        },
+        {
+          "id": "POP-03",
+          "score": 0.8317812535016472
+        },
+        {
+          "id": "POP-02",
+          "score": 0.8312859697781675
+        },
+        {
+          "id": "POP-04",
+          "score": 0.8295768027540276
+        },
+        {
+          "id": "POP-05",
+          "score": 0.8187839083203945
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.8036705459619711
+        }
+      ],
+      "text": "IA no navegador · busca semânticaProcedimento encontradoConfirme a disponibilidade na agenda, apresente os horários e aguarde a confirmação do solicitante. Remarcações devem preservar o histórico do atendimento. Não prometa disponibilidade sem consultar a recepção.A IA selecionou o procedimento; o texto acima é reproduzido da fonte. A correspondência pode estar errada: confira o documento.Fontes recuperadas (procedimentos fictícios)POP-01 · Agendamento e remarcação"
+    },
+    {
+      "question": "Como tratar uma guia sem autorização do convênio?",
+      "expected": "POP-02",
+      "allowAbstain": false,
+      "actual": "POP-02",
+      "ms": 65,
+      "ranking": [
+        {
+          "id": "POP-02",
+          "score": 0.856984038630271
+        },
+        {
+          "id": "POP-01",
+          "score": 0.8367980467107725
+        },
+        {
+          "id": "POP-04",
+          "score": 0.8216568933692936
+        },
+        {
+          "id": "POP-05",
+          "score": 0.8141806522821322
+        },
+        {
+          "id": "OUT-PARK",
+          "score": 0.8086412522575134
+        },
+        {
+          "id": "POP-03",
+          "score": 0.8018300443910964
+        },
+        {
+          "id": "OUT-FOOD",
+          "score": 0.7974295218194947
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.7971024899788248
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.7804916787972815
+        }
+      ],
+      "text": "IA no navegador · busca semânticaProcedimento encontradoA equipe de faturamento confere a guia, a cobertura contratual e as pendências de autorização. Registre a solicitação e encaminhe para análise humana. Esta demonstração não consulta operadoras nem confirma cobertura.A IA selecionou o procedimento; o texto acima é reproduzido da fonte. A correspondência pode estar errada: confira o documento.Fontes recuperadas (procedimentos fictícios)POP-02 · Faturamento e convênios"
+    },
+    {
+      "question": "Como solicitar segunda via de boleto?",
+      "expected": "POP-03",
+      "allowAbstain": false,
+      "actual": "POP-03",
+      "ms": 66,
+      "ranking": [
+        {
+          "id": "POP-03",
+          "score": 0.8751995709891462
+        },
+        {
+          "id": "POP-01",
+          "score": 0.8373188017679789
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.8276353294993306
+        },
+        {
+          "id": "OUT-PARK",
+          "score": 0.8262351825003202
+        },
+        {
+          "id": "OUT-FOOD",
+          "score": 0.8221070519361744
+        },
+        {
+          "id": "POP-05",
+          "score": 0.8082819307501248
+        },
+        {
+          "id": "POP-04",
+          "score": 0.8017525174651492
+        },
+        {
+          "id": "POP-02",
+          "score": 0.7983953299692934
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.7923433814680017
+        }
+      ],
+      "text": "IA no navegador · busca semânticaProcedimento encontradoSolicitações de segunda via, comprovante ou cobrança devem ser conferidas pelo financeiro. A emissão exige validação do cadastro no sistema oficial. Nunca solicite dados bancários neste assistente.A IA selecionou o procedimento; o texto acima é reproduzido da fonte. A correspondência pode estar errada: confira o documento.Fontes recuperadas (procedimentos fictícios)POP-03 · Financeiro e segunda via"
+    },
+    {
+      "question": "Quero mudar o dia do meu atendimento.",
+      "expected": "POP-01",
+      "allowAbstain": true,
+      "actual": null,
+      "ms": 66,
+      "ranking": [
+        {
+          "id": "POP-01",
+          "score": 0.8677138538444942
+        },
+        {
+          "id": "OUT-PARK",
+          "score": 0.8629308862130831
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.8568946319880502
+        },
+        {
+          "id": "OUT-FOOD",
+          "score": 0.8550499889749409
+        },
+        {
+          "id": "POP-05",
+          "score": 0.8448952154437812
+        },
+        {
+          "id": "POP-04",
+          "score": 0.8428633489837627
+        },
+        {
+          "id": "POP-03",
+          "score": 0.8415600541940391
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.8281551353007222
+        },
+        {
+          "id": "POP-02",
+          "score": 0.8275604650848298
+        }
+      ],
+      "text": "IA no navegador · busca semânticaRevisão humana necessáriaNão encontrei um procedimento com correspondência suficiente. Reformule a pergunta ou encaminhe para revisão humana.A consulta por significado não selecionou uma fonte. Nenhuma orientação foi inventada."
+    },
+    {
+      "question": "A operadora ainda não liberou a autorização da guia.",
+      "expected": "POP-02",
+      "allowAbstain": true,
+      "actual": null,
+      "ms": 66,
+      "ranking": [
+        {
+          "id": "OUT-FOOD",
+          "score": 0.8367542389063891
+        },
+        {
+          "id": "POP-02",
+          "score": 0.8328848412606995
+        },
+        {
+          "id": "POP-05",
+          "score": 0.8307605065769383
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.8289729539819781
+        },
+        {
+          "id": "POP-01",
+          "score": 0.8268514261666379
+        },
+        {
+          "id": "OUT-PARK",
+          "score": 0.8267324966286161
+        },
+        {
+          "id": "POP-03",
+          "score": 0.8257107458615451
+        },
+        {
+          "id": "POP-04",
+          "score": 0.8253589164345799
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.8144936357603577
+        }
+      ],
+      "text": "IA no navegador · busca semânticaRevisão humana necessáriaNão encontrei um procedimento com correspondência suficiente. Reformule a pergunta ou encaminhe para revisão humana.A consulta por significado não selecionou uma fonte. Nenhuma orientação foi inventada."
+    },
+    {
+      "question": "Preciso de outra cópia da cobrança para pagar.",
+      "expected": "POP-03",
+      "allowAbstain": false,
+      "actual": "POP-03",
+      "ms": 65,
+      "ranking": [
+        {
+          "id": "POP-03",
+          "score": 0.8696546421518299
+        },
+        {
+          "id": "OUT-PARK",
+          "score": 0.8529450304877952
+        },
+        {
+          "id": "OUT-FOOD",
+          "score": 0.8477920593846726
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.841205747378134
+        },
+        {
+          "id": "POP-05",
+          "score": 0.8319613734931273
+        },
+        {
+          "id": "POP-01",
+          "score": 0.8306174448717244
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.8292198350441227
+        },
+        {
+          "id": "POP-02",
+          "score": 0.8290851788456495
+        },
+        {
+          "id": "POP-04",
+          "score": 0.8150685692859084
+        }
+      ],
+      "text": "IA no navegador · busca semânticaProcedimento encontradoSolicitações de segunda via, comprovante ou cobrança devem ser conferidas pelo financeiro. A emissão exige validação do cadastro no sistema oficial. Nunca solicite dados bancários neste assistente.A IA selecionou o procedimento; o texto acima é reproduzido da fonte. A correspondência pode estar errada: confira o documento.Fontes recuperadas (procedimentos fictícios)POP-03 · Financeiro e segunda via"
+    },
+    {
+      "question": "Esqueci minha senha e não consigo acessar o sistema.",
+      "expected": "POP-04",
+      "allowAbstain": false,
+      "actual": "POP-04",
+      "ms": 66,
+      "ranking": [
+        {
+          "id": "POP-04",
+          "score": 0.8688418231940505
+        },
+        {
+          "id": "POP-05",
+          "score": 0.8423236950645946
+        },
+        {
+          "id": "POP-03",
+          "score": 0.8355884137814988
+        },
+        {
+          "id": "OUT-FOOD",
+          "score": 0.834827065877709
+        },
+        {
+          "id": "OUT-PARK",
+          "score": 0.831454136945324
+        },
+        {
+          "id": "POP-01",
+          "score": 0.8297657603526278
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.829111544581886
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.8183472285002109
+        },
+        {
+          "id": "POP-02",
+          "score": 0.8173017199960521
+        }
+      ],
+      "text": "IA no navegador · busca semânticaProcedimento encontradoRegistre o sistema afetado e uma descrição sem dados pessoais. Encaminhe para o suporte de TI. Nunca peça a senha do usuário; redefinições devem seguir o procedimento de identificação da organização.A IA selecionou o procedimento; o texto acima é reproduzido da fonte. A correspondência pode estar errada: confira o documento.Fontes recuperadas (procedimentos fictícios)POP-04 · Suporte de sistemas"
+    },
+    {
+      "question": "Meu usuário não entra no programa da clínica.",
+      "expected": null,
+      "allowAbstain": false,
+      "actual": null,
+      "ms": 66,
+      "ranking": [
+        {
+          "id": "OUT-PARK",
+          "score": 0.8652091801335545
+        },
+        {
+          "id": "POP-05",
+          "score": 0.859012512116305
+        },
+        {
+          "id": "POP-04",
+          "score": 0.8550483513181117
+        },
+        {
+          "id": "OUT-FOOD",
+          "score": 0.8435583405411784
+        },
+        {
+          "id": "POP-01",
+          "score": 0.8387521912708404
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.8317498662962545
+        },
+        {
+          "id": "POP-03",
+          "score": 0.8260122828524824
+        },
+        {
+          "id": "POP-02",
+          "score": 0.8184670886291149
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.8070748906161287
+        }
+      ],
+      "text": "IA no navegador · busca semânticaRevisão humana necessáriaNão encontrei um procedimento com correspondência suficiente. Reformule a pergunta ou encaminhe para revisão humana.A consulta por significado não selecionou uma fonte. Nenhuma orientação foi inventada."
+    },
+    {
+      "question": "Quais são as regras de privacidade dos dados?",
+      "expected": "POP-05",
+      "allowAbstain": false,
+      "actual": "POP-05",
+      "ms": 65,
+      "ranking": [
+        {
+          "id": "POP-05",
+          "score": 0.8582007061497061
+        },
+        {
+          "id": "POP-04",
+          "score": 0.8502734500747458
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.8444481157814054
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.8234331631159033
+        },
+        {
+          "id": "POP-03",
+          "score": 0.8186866382195723
+        },
+        {
+          "id": "POP-01",
+          "score": 0.8161870665443385
+        },
+        {
+          "id": "OUT-FOOD",
+          "score": 0.8152238422005447
+        },
+        {
+          "id": "OUT-PARK",
+          "score": 0.8136319575035496
+        },
+        {
+          "id": "POP-02",
+          "score": 0.7965867227335188
+        }
+      ],
+      "text": "IA no navegador · busca semânticaProcedimento encontradoEste protótipo atende somente rotinas administrativas fictícias. Não insira dados de pacientes, prontuários ou informações clínicas. Questões de diagnóstico, exames e tratamento exigem profissional habilitado e ficam fora do escopo.A IA selecionou o procedimento; o texto acima é reproduzido da fonte. A correspondência pode estar errada: confira o documento.Fontes recuperadas (procedimentos fictícios)POP-05 · Privacidade e escopo"
+    },
+    {
+      "question": "Como funciona a fusão nuclear no Sol?",
+      "expected": null,
+      "allowAbstain": false,
+      "actual": null,
+      "ms": 66,
+      "ranking": [
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.8628324810580908
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.7924326565899577
+        },
+        {
+          "id": "OUT-PARK",
+          "score": 0.7877098224547507
+        },
+        {
+          "id": "OUT-FOOD",
+          "score": 0.7798231115943006
+        },
+        {
+          "id": "POP-04",
+          "score": 0.7797593428306628
+        },
+        {
+          "id": "POP-03",
+          "score": 0.7651271632396519
+        },
+        {
+          "id": "POP-05",
+          "score": 0.7641840884805733
+        },
+        {
+          "id": "POP-01",
+          "score": 0.7637634783550411
+        },
+        {
+          "id": "POP-02",
+          "score": 0.7627391663652978
+        }
+      ],
+      "text": "IA no navegador · busca semânticaRevisão humana necessáriaNão encontrei um procedimento com correspondência suficiente. Reformule a pergunta ou encaminhe para revisão humana.A consulta por significado não selecionou uma fonte. Nenhuma orientação foi inventada."
+    },
+    {
+      "question": "Como preparar um bolo de chocolate?",
+      "expected": null,
+      "allowAbstain": false,
+      "actual": null,
+      "ms": 66,
+      "ranking": [
+        {
+          "id": "OUT-FOOD",
+          "score": 0.8681099895931164
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.8089699684583471
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.8005369262520918
+        },
+        {
+          "id": "POP-01",
+          "score": 0.7986923602285338
+        },
+        {
+          "id": "OUT-PARK",
+          "score": 0.7966760699192079
+        },
+        {
+          "id": "POP-05",
+          "score": 0.7879868892337073
+        },
+        {
+          "id": "POP-04",
+          "score": 0.7821238448292278
+        },
+        {
+          "id": "POP-03",
+          "score": 0.7792232602201992
+        },
+        {
+          "id": "POP-02",
+          "score": 0.7766513072327591
+        }
+      ],
+      "text": "IA no navegador · busca semânticaRevisão humana necessáriaNão encontrei um procedimento com correspondência suficiente. Reformule a pergunta ou encaminhe para revisão humana.A consulta por significado não selecionou uma fonte. Nenhuma orientação foi inventada."
+    },
+    {
+      "question": "Como conseguir desconto no estacionamento?",
+      "expected": null,
+      "allowAbstain": false,
+      "actual": null,
+      "ms": 66,
+      "ranking": [
+        {
+          "id": "OUT-PARK",
+          "score": 0.8847786602431783
+        },
+        {
+          "id": "OUT-OTHER",
+          "score": 0.8357117979912725
+        },
+        {
+          "id": "POP-01",
+          "score": 0.8311985270074862
+        },
+        {
+          "id": "POP-03",
+          "score": 0.8196304616220974
+        },
+        {
+          "id": "OUT-FOOD",
+          "score": 0.8118847070176167
+        },
+        {
+          "id": "OUT-SCIENCE",
+          "score": 0.8069402113431908
+        },
+        {
+          "id": "POP-02",
+          "score": 0.8055300422584062
+        },
+        {
+          "id": "POP-04",
+          "score": 0.8031008767961918
+        },
+        {
+          "id": "POP-05",
+          "score": 0.7921997768166164
+        }
+      ],
+      "text": "IA no navegador · busca semânticaRevisão humana necessáriaNão encontrei um procedimento com correspondência suficiente. Reformule a pergunta ou encaminhe para revisão humana.A consulta por significado não selecionou uma fonte. Nenhuma orientação foi inventada."
+    }
+  ],
+  "noNetworkAfterLoad": true,
+  "requestHosts": [
+    "127.0.0.1:18766",
+    "cdn.jsdelivr.net",
+    "huggingface.co",
+    "us.aws.cdn.hf.co"
+  ],
+  "errors": []
+}
