@@ -26,5 +26,9 @@ try{
   await page.reload();await page.locator('[data-page=assistant]').click();await new Promise(r=>setTimeout(r,100));assert.equal(requests.length,2);
   // Uma nova aba/contexto com o link de exclusão também não deve contar visita.
   await page.goto(base+'?telemetria=off');await new Promise(r=>setTimeout(r,100));assert.equal(requests.length,2);
-  console.log('PASS: visita e interação por campanha; nenhum texto, referrer ou cookie; opt-out persistente; sem acesso real ao provedor.');
+  // Outra sessão, sem código de candidatura, navegando a partir do GitHub.
+  await page.evaluate(()=>localStorage.removeItem('clinicops.analytics.optout'));
+  await page.goto(base,{referer:'https://github.com/colonnezi/portfolio?privado=nao-enviar'});await settle(3);
+  const githubVisit=requests[2];assert.equal(new URL(githubVisit.url).searchParams.get('r'),'github.com');assert.equal(githubVisit.url.includes('portfolio'),false);assert.equal(githubVisit.url.includes('nao-enviar'),false);assert.equal(githubVisit.headers.referer,undefined);
+  console.log('PASS: acesso normal vindo do GitHub sem código; somente domínio fixo; campanha opcional; conteúdo privado ausente; opt-out respeitado; sem envio real ao provedor.');
 }finally{await browser.close();}

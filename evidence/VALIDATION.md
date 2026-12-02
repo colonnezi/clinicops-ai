@@ -75,3 +75,9 @@ A configuração do site foi ativada para esse código. O parâmetro reservado `
 Após o deploy, uma visita de validação pelo navegador integrado em `?origem=teste` e a abertura do assistente apareceram no dashboard autenticado. Foram observados `/clinicops-ai` e `clinicops-assistente-aberto`, com referência `teste` em Top referrers. O total de dois registros inclui um evento e não equivale a duas pessoas. Evidência descritiva sem dados privados em `telemetry-validation.json`; não se salvou captura do painel autenticado que pudesse conter informações da conta.
 
 O painel permaneceu privado. O aviso de confirmação de e-mail observado no início não foi exibido na conferência final. A visita confirmou funcionamento da coleta, mas não comprova visitas futuras de contratantes, identidade ou ausência de bloqueio em outros navegadores.
+
+## Origem do GitHub sem links especiais
+
+O fallback da atribuição agora reconhece `document.referrer` em HTTPS no hostname exato `github.com` e envia somente o rótulo fixo `github.com`. Referências de outros domínios, vazias ou inválidas são agrupadas como `direto`, sem transmitir URLs completas. Códigos permitidos continuam opcionais e têm precedência quando presentes.
+
+69 testes de lógica passaram. O teste de telemetria em navegador com destino interceptado navegou para o endereço normal, sem código, com referência simulada do GitHub contendo caminho e parâmetro privado fictício. A requisição continha apenas `r=github.com`, sem caminho, parâmetro privado, cabeçalho Referer ou cookies. Também preservou os testes de campanhas opcionais e opt-out. Nenhuma visita desse teste foi enviada ao provedor real. Isso verifica a lógica de atribuição; não garante que todo clique no GitHub forneça referrer.

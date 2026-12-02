@@ -22,7 +22,15 @@ O provedor pode solicitar confirmação de e-mail ao proprietário; conclua essa
 
 Cada evento é contado no máximo uma vez por carregamento da página. São indicadores de uso da demo, não total de consultas, total de operações ou prova de que uma pessoa específica acessou. O painel GoatCounter faz seus próprios cálculos de visitas e sessões.
 
-O código usa o endpoint público de contagem documentado pelo GoatCounter. A requisição contém somente caminho/título fixos, código de origem predefinido, tipo do evento e um valor aleatório para evitar cache. Não carrega um script remoto de analytics. Não envia perguntas, respostas, solicitações, URL completa, hash, referrer, dimensões de tela ou cookies de autenticação. O provedor ainda recebe IP, User-Agent e outros dados técnicos normais do transporte, que processa conforme sua política; isso não equivale a ausência absoluta de dados pessoais.
+O código usa o endpoint público de contagem documentado pelo GoatCounter. A requisição contém somente caminho/título fixos, origem predefinida, tipo do evento e um valor aleatório para evitar cache. Não carrega um script remoto de analytics. Não envia perguntas, respostas, solicitações, URL completa, hash, endereço completo de referência, dimensões de tela ou cookies de autenticação. O provedor ainda recebe IP, User-Agent e outros dados técnicos normais do transporte, que processa conforme sua política; isso não equivale a ausência absoluta de dados pessoais.
+
+## Acessos normais, sem códigos
+
+Todo acesso ao site é contado, mesmo pelo link normal do README ou do portfólio. Se o navegador informar uma origem HTTPS em `github.com`, a integração envia apenas o rótulo fixo `github.com`, sem caminho de repositório, usuário ou parâmetros. Ele aparece em **Top referrers**.
+
+Quando a origem não é informada ou não é reconhecida, o rótulo é `direto`: isso também pode incluir acessos originados do GitHub, e não significa que o visitante digitou o endereço. Links com `noreferrer`, políticas do navegador e bloqueadores podem limitar a atribuição ou a própria contagem. Não há identificação de contratantes nem recuperação retroativa da origem de visitas antigas.
+
+O GoatCounter mede o site publicado. A simples leitura de perfil, README ou código em `github.com`, sem abrir a demonstração, não dispara esta integração. Para visitas ao repositório, o GitHub disponibiliza a seção Insights → Traffic separadamente: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository.
 
 ## Links para candidaturas
 

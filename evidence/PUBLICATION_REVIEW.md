@@ -39,3 +39,7 @@ Foram revisados os módulos de telemetria, testes e aviso de privacidade. A conf
 ## Configuração do painel do proprietário
 
 O código público `colonnezi` foi verificado em sessão autenticada e definido como destino da integração. Nenhum e-mail, senha, link de confirmação ou credencial da conta foi copiado para o projeto. A privacidade do painel foi conferida e a coleta foi reduzida às estatísticas agregadas necessárias. As capturas versionadas continuam mostrando somente a aplicação de demonstração.
+
+## Origem agregada do GitHub
+
+A leitura da referência fica no navegador. O único novo valor possível enviado é a constante pública `github.com`. Caminhos de repositórios, nomes de usuários, parâmetros, referências de outros serviços e o conteúdo da navegação não são enviados. As URLs privadas do teste são fictícias e o provedor foi interceptado, sem transmissão real.

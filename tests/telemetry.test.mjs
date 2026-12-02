@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {Telemetry,campaignFromURL} from '../docs/assets/telemetry.js';
+import {Telemetry,campaignFromURL,sourceFromURL} from '../docs/assets/telemetry.js';
 const config={enabled:true,siteCode:'clinicops-test'};
 function setup(href='https://colonnezi.github.io/clinicops-ai/?origem=c01',extra={}){
   const calls=[];const data=new Map();
@@ -48,4 +48,15 @@ test('falhas de envio e de armazenamento não interrompem a demo',async()=>{
 });
 test('navegador automatizado é marcado como bot para o provedor',()=>{
   const {telemetry,calls}=setup(undefined,{navigator:{webdriver:true}});telemetry.record('visit');assert.equal(new URL(calls[0][0]).searchParams.get('b'),'153');
+});
+
+test('reconhece GitHub sem código e envia somente o domínio fixo',()=>{
+  const referrer='https://github.com/colonnezi/repositorio?privado=nao-enviar';
+  assert.equal(sourceFromURL('https://colonnezi.github.io/clinicops-ai/',referrer),'github.com');
+  assert.equal(sourceFromURL('https://colonnezi.github.io/clinicops-ai/?origem=c04',referrer),'c04');
+  const {telemetry,calls}=setup('https://colonnezi.github.io/clinicops-ai/',{referrer});telemetry.record('visit');
+  assert.equal(new URL(calls[0][0]).searchParams.get('r'),'github.com');assert.equal(calls[0][0].includes('repositorio'),false);assert.equal(calls[0][0].includes('nao-enviar'),false);
+});
+test('origem ausente, desconhecida ou domínio parecido fica sem atribuição',()=>{
+  for(const referrer of ['', 'invalid','https://github.com.evil.invalid/repo','https://example.invalid/github.com','https://interno.example.invalid/'])assert.equal(sourceFromURL('https://colonnezi.github.io/clinicops-ai/',referrer),'direto');
 });

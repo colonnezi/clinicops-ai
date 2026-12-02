@@ -9,6 +9,12 @@ const EVENTS=Object.freeze({
 export function campaignFromURL(href){
   try{const value=new URL(href).searchParams.get('origem');return CAMPAIGNS.has(value)?value:'direto';}catch{return 'direto';}
 }
+export function sourceFromURL(href,referrer=''){
+  const campaign=campaignFromURL(href);
+  if(campaign!=='direto')return campaign;
+  try{const url=new URL(referrer);if(url.protocol==='https:'&&url.hostname==='github.com')return 'github.com';}catch{}
+  return 'direto'; // Também inclui origem não informada pelo navegador.
+}
 export class Telemetry {
   constructor(config,context={}){
     this.config=config;this.location=context.location??globalThis.location;
@@ -18,7 +24,7 @@ export class Telemetry {
     this.sent=new Set();this.optOut=false;
     try{this.optOut=this.storage?.getItem(OPT_OUT)==='1';}catch{}
     try{if(new URL(this.location.href).searchParams.get('telemetria')==='off')this.setEnabled(false);}catch{}
-    this.campaign=campaignFromURL(this.location?.href);
+    this.campaign=sourceFromURL(this.location?.href,context.referrer??globalThis.document?.referrer??'');
   }
   status(){
     const configured=this.config.enabled===true&&typeof this.config.siteCode==='string'&&/^[a-z0-9][a-z0-9-]{1,40}$/.test(this.config.siteCode);
