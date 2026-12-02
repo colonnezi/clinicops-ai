@@ -1,5 +1,7 @@
 # ClinicOps AI
 
+**[Abrir demonstração online](https://colonnezi.github.io/clinicops-ai/)** · [Código no GitHub](https://github.com/colonnezi/clinicops-ai)
+
 Prova de conceito independente de operações administrativas, criada por Humberto Colonnezi Neto. Demonstra triagem, consulta a procedimentos, aprovação humana e estimativa de impacto. **Todos os dados são fictícios.** Não representa nem está associada a uma clínica real.
 
 ## Executar a demonstração
@@ -47,9 +49,11 @@ npm test
 
 Testes do caminho de geração usam mocks: não certificam inferência real nem qualidade de um modelo. Consulte [evidence/VALIDATION.md](evidence/VALIDATION.md) para os checks executados nesta reconstrução.
 
-## Publicar no GitHub Pages (etapa futura)
+## Publicação no GitHub Pages
 
-A pasta `docs` está preparada com caminhos relativos e `.nojekyll`. Após criar seu repositório e enviar os arquivos, configure **Settings → Pages → Deploy from a branch → main → /docs**. Nada foi publicado nesta reconstrução. O backend Python é local; não integra a hospedagem estática.
+A demonstração está publicada em **https://colonnezi.github.io/clinicops-ai/**. O GitHub Pages usa a pasta `docs` da branch `main`, com caminhos relativos e `.nojekyll`. Atualizações enviadas para essa pasta são publicadas automaticamente. O backend Python permanece local.
+
+Antes do primeiro envio foi realizada uma [revisão de dados sensíveis](evidence/PUBLICATION_REVIEW.md), incluindo arquivos, histórico e imagens. A revisão não oferece garantia absoluta de ausência de segredos; revise novos conteúdos antes de publicar.
 
 ## Arquitetura
 
