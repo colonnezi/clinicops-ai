@@ -69,3 +69,9 @@ A integração foi preparada com campos fixos e campanha permitida (`c01` a `c20
 Foi conferida na conta autenticada a propriedade do código público `colonnezi`, em `colonnezi.goatcounter.com`. O painel está restrito a usuários autenticados. A coleta individual de pageviews estava desligada; foram desligados os detalhamentos de User-Agent/sistema, tamanho de tela, país e região. Idioma já estava desligado. Sessões e referências permanecem habilitadas para contagem agregada e códigos de candidatura. O serviço ainda exibia uma solicitação de confirmação do e-mail do proprietário no momento da configuração.
 
 A configuração do site foi ativada para esse código. O parâmetro reservado `origem=teste` identifica a validação da integração; acessos com esse código não devem ser interpretados como visitas de recrutadores. Os 67 testes de lógica, o teste de telemetria com destino interceptado e as 13 verificações da interface passaram antes da publicação. O recebimento no painel real será verificado após o deploy; esta anotação, por si só, não confirma recebimento.
+
+### Recebimento confirmado no painel real
+
+Após o deploy, uma visita de validação pelo navegador integrado em `?origem=teste` e a abertura do assistente apareceram no dashboard autenticado. Foram observados `/clinicops-ai` e `clinicops-assistente-aberto`, com referência `teste` em Top referrers. O total de dois registros inclui um evento e não equivale a duas pessoas. Evidência descritiva sem dados privados em `telemetry-validation.json`; não se salvou captura do painel autenticado que pudesse conter informações da conta.
+
+O painel permaneceu privado. O aviso de confirmação de e-mail observado no início não foi exibido na conferência final. A visita confirmou funcionamento da coleta, mas não comprova visitas futuras de contratantes, identidade ou ausência de bloqueio em outros navegadores.

@@ -31,7 +31,7 @@ Há 20 códigos de candidatura permitidos: `c01` a `c20`. O código adicional `t
 - https://colonnezi.github.io/clinicops-ai/?origem=c01
 - https://colonnezi.github.io/clinicops-ai/?origem=c02
 
-Guarde fora do repositório qual candidatura corresponde a cada código. Valores desconhecidos são agrupados como `direto`; parâmetros extras e nomes livres não são enviados. A origem aparece no campo de referência do painel.
+Guarde fora do repositório qual candidatura corresponde a cada código. Valores desconhecidos são agrupados como `direto`; parâmetros extras e nomes livres não são enviados. A origem aparece em **Top referrers** no painel, e não necessariamente na seção Campaigns.
 
 Uma visita prova apenas que o link foi acessado. Links podem ser encaminhados, compartilhados ou abertos por sistemas de segurança. Interação com a demo é um sinal adicional, sem comprovar identidade ou avaliação por recrutador. Bloqueadores, indisponibilidade de rede e sinais de privacidade podem impedir contagem. Não há recuperação retroativa de visitas anteriores à ativação.
 
@@ -44,3 +44,7 @@ Abra https://colonnezi.github.io/clinicops-ai/?telemetria=off no navegador que v
 - https://www.goatcounter.com/help/pixel
 - https://www.goatcounter.com/help/events
 - https://www.goatcounter.com/help/privacy
+
+## Validação no painel real
+
+Após a publicação, o painel exibiu uma visualização de `/clinicops-ai` e um evento `clinicops-assistente-aberto`, ambos com referência `teste`. O total exibido de dois registros inclui o evento; não significa duas pessoas. Esses registros são de validação, não de contratantes. O aviso de confirmação de e-mail não foi exibido na conferência final do dashboard.

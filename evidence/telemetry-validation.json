@@ -1,0 +1,23 @@
+{
+  "site": "https://colonnezi.github.io/clinicops-ai/",
+  "dashboard": "https://colonnezi.goatcounter.com/",
+  "destination": "https://colonnezi.goatcounter.com/count",
+  "observedInAuthenticatedDashboard": {
+    "pageview": "/clinicops-ai",
+    "event": "clinicops-assistente-aberto",
+    "referrer": "teste",
+    "records": 2
+  },
+  "interpretation": "Registros de validação: uma visualização e um evento. Não representam dois visitantes nem visitas de contratantes.",
+  "privacySettings": {
+    "dashboard": "logged-in-only",
+    "individualPageviews": false,
+    "browserAndSystem": false,
+    "screenSize": false,
+    "country": false,
+    "region": false,
+    "language": false,
+    "sessions": true,
+    "referrer": true
+  }
+}
