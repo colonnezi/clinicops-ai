@@ -56,7 +56,35 @@ try{
   assert.equal(requests.length,afterLoad,'A consulta após carregar não deve fazer requisição de rede');
   assert.ok(requests.every(r=>r.method==='GET'&&!r.body),'A inferência não deve enviar POST ou corpo de perguntas');
   await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,0);});await page.screenshot({path:'evidence/browser-ai.png',fullPage:true});
+  const cacheBefore=await page.evaluate(async()=>{
+    const c=await caches.open('transformers-cache');
+    const modelKeys=(await c.keys()).filter(r=>r.url.startsWith('https://huggingface.co/Xenova/multilingual-e5-small/resolve/')).map(r=>r.url);
+    await c.put('https://example.com/other-model',new Response('preserve'));
+    await (await caches.open('clinicops-test-unrelated')).put('/unrelated',new Response('preserve'));
+    return modelKeys;
+  });
+  assert.ok(cacheBefore.some(url=>url.includes('.onnx')),'Os pesos reais precisam estar no cache antes da limpeza');
+  const requestsBeforeDelete=requests.length;
+  await page.locator('#delete-model').click();await page.waitForFunction(()=>!document.getElementById('delete-model').disabled);
+  assert.match(await page.locator('#model-status').textContent(),/Modelo removido/);
+  const cacheAfter=await page.evaluate(async()=>{
+    const c=await caches.open('transformers-cache');return{
+      modelKeys:(await c.keys()).filter(r=>r.url.startsWith('https://huggingface.co/Xenova/multilingual-e5-small/resolve/')).map(r=>r.url),
+      unrelatedModel:await (await c.match('https://example.com/other-model')).text(),
+      unrelatedCache:await (await (await caches.open('clinicops-test-unrelated')).match('/unrelated')).text(),
+    };
+  });
+  assert.deepEqual(cacheAfter.modelKeys,[]);assert.equal(cacheAfter.unrelatedModel,'preserve');assert.equal(cacheAfter.unrelatedCache,'preserve');
+  assert.equal(await page.locator('#load-model').isEnabled(),true);assert.equal(await page.locator('#stop-model').isHidden(),true);
+  assert.equal(requests.length,requestsBeforeDelete,'Apagar não deve iniciar download');
+  await page.locator('#ask-button').click();await page.waitForFunction(()=>!document.getElementById('ask-button').disabled);
+  assert.match(await page.locator('#answer').textContent(),/Carregar IA no navegador/);
+  const beforeReload=requests.length;await page.locator('#load-model').click();
+  await page.waitForFunction(()=>/IA pronta|Não foi possível|não conseguiu|tempo limite/.test(document.getElementById('model-status').textContent));
+  assert.match(await page.locator('#model-status').textContent(),/IA pronta/);
+  assert.ok(requests.slice(beforeReload).some(r=>r.url.includes('/onnx/')&&r.url.includes('.onnx')),'Recarregar precisa solicitar novamente os pesos após exclusão');
   await page.locator('#stop-model').click();assert.match(await page.locator('#model-status').textContent(),/descarregada/);
-  await writeFile('evidence/browser-ai-results.json',JSON.stringify({model:'Xenova/multilingual-e5-small',runtime:'Transformers.js 3.8.1 / WASM / q8',loadMs,results,noNetworkAfterLoad:true,requestHosts:[...new Set(requests.map(r=>new URL(r.url).host))],errors},null,2)+'\n');
+  const cacheDeletion={beforeCount:cacheBefore.length,afterCount:cacheAfter.modelKeys.length,unrelatedDataPreserved:true,noAutomaticDownload:true,reloadSucceeded:true};
+  await writeFile('evidence/browser-ai-results.json',JSON.stringify({model:'Xenova/multilingual-e5-small',runtime:'Transformers.js 3.8.1 / WASM / q8',loadMs,results,cacheDeletion,noNetworkAfterLoad:true,requestHosts:[...new Set(requests.map(r=>new URL(r.url).host))],errors},null,2)+'\n');
   assert.deepEqual(errors,[]);for(const r of results){if(r.allowAbstain && r.actual===null)continue;assert.equal(r.actual,r.expected,`Caso: ${r.question}`);}
 }finally{await browser?.close();server.kill();await once(server,'exit');}

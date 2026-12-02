@@ -1,3 +1,4 @@
+import {deleteModelCache} from './model-cache.js';
 import {BrowserModel} from './browser-model.js';
 import {knowledge,retrieve,classify,estimate,decide,seed} from './core.js';
 const $ = id => document.getElementById(id);
@@ -28,10 +29,13 @@ const model=new BrowserModel(progress=>{
 });
 let loading=false;
 let asking=false;
+let deleting=false;
 function modelControls(){
-  $('load-model').disabled=loading||model.ready;
+  $('load-model').disabled=loading||model.ready||deleting;
+  $('delete-model').disabled=loading||asking||deleting;
+  $('delete-model').textContent=deleting?'Apagando modelo…':'Apagar modelo baixado';
   $('load-model').textContent=model.ready?'IA carregada ✓':'Carregar IA no navegador ↓';
-  $('stop-model').hidden=!loading&&!model.ready&&!asking;
+  $('stop-model').hidden=deleting||(!loading&&!model.ready&&!asking);
   $('stop-model').textContent=loading?'Cancelar carregamento':'Descarregar IA';
 }
 $('load-model').addEventListener('click',async()=>{
@@ -42,6 +46,24 @@ $('load-model').addEventListener('click',async()=>{
   finally{loading=false;$('model-progress').hidden=true;modelControls();}
 });
 $('stop-model').addEventListener('click',()=>{model.stop();$('model-status').textContent='IA descarregada. Arquivos baixados podem permanecer no cache do navegador.';modelControls();});
+$('delete-model').addEventListener('click',async()=>{
+  if(loading||asking||deleting)return;
+  deleting=true;model.stop();modelControls();$('ask-button').disabled=true;
+  document.querySelectorAll('[name=mode]').forEach(input=>input.disabled=true);
+  $('model-progress').hidden=true;$('model-status').textContent='Apagando os arquivos do modelo salvos pelo site…';
+  try{
+    const result=await deleteModelCache();
+    $('model-status').textContent=result.deleted?'Modelo removido do armazenamento do site. Para usar a IA novamente, clique em carregar.':'Nenhum arquivo deste modelo foi encontrado no armazenamento do site. A IA está descarregada.';
+    $('answer').replaceChildren(el('p','A IA está descarregada. Carregue o modelo para uma nova consulta ou selecione palavras-chave.'));
+    log(result.deleted?'Arquivos do modelo removidos do armazenamento do site.':'Limpeza verificada: nenhum arquivo deste modelo no armazenamento do site.');
+  }catch(error){
+    $('model-status').textContent=error.message.startsWith('A limpeza')||error.message.startsWith('Este navegador')?error.message:'Não foi possível apagar os arquivos do modelo. Tente novamente ou limpe os dados deste site nas configurações do navegador.';
+    log('Limpeza do modelo não concluída. Nenhuma confirmação de exclusão foi emitida.');
+  }finally{
+    deleting=false;modelControls();$('ask-button').disabled=false;
+    document.querySelectorAll('[name=mode]').forEach(input=>input.disabled=false);
+  }
+});
 $('assistant-mode').addEventListener('change',()=>{
   const browser=document.querySelector('[name=mode]:checked').value==='browser';
   $('model-panel').hidden=!browser;

@@ -23,3 +23,7 @@ Revisão de conteúdo e busca por padrões não constituem garantia absoluta de 
 ## Atualização de IA no navegador
 
 Os novos módulos, testes, documentos e relatórios da busca semântica foram revisados antes da atualização pública. Não incluem credenciais nem dados de pacientes. A evidência de inferência contém somente perguntas fictícias, rankings e resultados. As capturas mostram apenas a aplicação. Runtime e pesos serão baixados pelo visitante após ação explícita; o texto da pergunta não compõe requisições de download. Não existe chamada a loopback ou a API de inferência nos novos módulos públicos. Dependências de desenvolvimento, ambiente Python e cache do modelo permanecem fora do envio.
+
+## Atualização do botão de exclusão
+
+Foram revisados o novo módulo de limpeza, os testes e a documentação. A operação usa apenas o armazenamento do próprio navegador: não envia dados, não usa credenciais e não solicita exclusão global do domínio. As URLs de teste são públicas ou fictícias; nenhum dado pessoal foi acrescentado. As imagens continuam mostrando somente a interface.

@@ -6,6 +6,7 @@
     "IA no navegador: exige carregamento explícito, sem fallback silencioso",
     "IA no navegador: falha de download permite nova tentativa",
     "IA no navegador: cancelamento interrompe carregamento",
+    "limpeza do modelo: ausência de arquivos e falha de armazenamento",
     "fila: aprovação, rejeição e atualização dos contadores",
     "fila: entrada HTML permanece texto e exige aprovação",
     "simulador: alteração de premissa recalcula resultado",

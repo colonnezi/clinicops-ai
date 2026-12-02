@@ -46,10 +46,20 @@ try{
   });
   await check('IA no navegador: cancelamento interrompe carregamento',async()=>{
     await page.route('https://cdn.jsdelivr.net/**',route=>route.fulfill({contentType:'application/javascript',body:'await new Promise(()=>{});'}));
-    await page.locator('#load-model').click();await page.locator('#stop-model').click();
+    await page.locator('#load-model').click();assert.equal(await page.locator('#delete-model').isDisabled(),true);await page.locator('#stop-model').click();
     await page.waitForFunction(()=>!document.getElementById('load-model').disabled);
     assert.match(await page.locator('#model-status').textContent(),/interrompida|descarregada/);
     await page.unroute('https://cdn.jsdelivr.net/**');
+    await page.locator('[name=mode][value=demo]').check();
+  });
+  await check('limpeza do modelo: ausência de arquivos e falha de armazenamento',async()=>{
+    await page.locator('[name=mode][value=browser]').check();
+    await page.locator('#delete-model').click();await page.waitForFunction(()=>!document.getElementById('delete-model').disabled);
+    assert.match(await page.locator('#model-status').textContent(),/Nenhum arquivo/);
+    await page.evaluate(()=>{window.__cacheKeys=caches.keys;caches.keys=async()=>{throw new Error('acesso bloqueado no teste');};});
+    await page.locator('#delete-model').click();await page.waitForFunction(()=>!document.getElementById('delete-model').disabled);
+    assert.match(await page.locator('#model-status').textContent(),/Não foi possível apagar/);
+    await page.evaluate(()=>{caches.keys=window.__cacheKeys;delete window.__cacheKeys;});
     await page.locator('[name=mode][value=demo]').check();
   });
   await check('fila: aprovação, rejeição e atualização dos contadores',async()=>{

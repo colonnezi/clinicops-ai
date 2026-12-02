@@ -35,3 +35,15 @@ O teste também confirmou: nenhuma requisição externa antes do clique de carre
 Resultados completos e rankings em `browser-ai-results.json`, incluindo as recusas. Captura da interface em `browser-ai.png`. A similaridade não é probabilidade de correção. Exemplos de assuntos externos são usados como referências negativas no mesmo modelo; isso não constitui detecção completa de assunto desconhecido.
 
 A suíte de lógica foi ampliada para 15 testes, incluindo ranqueamento, abstenção e vetores inválidos. A suíte de interface foi ampliada para 12 verificações, incluindo erro de download, tentativa sem modelo e cancelamento. A alternativa por palavras-chave continua disponível. Somente Chromium foi validado com modelo real; não há garantia para todo navegador ou celular.
+
+## Atualização: apagar modelo baixado
+
+O botão foi adicionado junto ao carregamento. A busca e os limiares de seleção não foram alterados nesta atualização. A exclusão encerra o worker e remove apenas entradas HTTPS de `huggingface.co/Xenova/multilingual-e5-small/resolve/` no cache `transformers-cache`, em qualquer revisão. Não apaga o cache compartilhado inteiro nem entradas de outros modelos.
+
+`npm test`: 19 testes aprovados. Quatro novos testes cobrem seleção exata de URL, preservação de outros arquivos, ausência do cache, exclusão incompleta e armazenamento bloqueado.
+
+`npm run test:browser`: 13 verificações aprovadas, incluindo cache vazio, falha sem mensagem falsa de sucesso e bloqueio da limpeza durante download.
+
+`npm run test:model`: modelo real carregado no Chromium; quatro arquivos deste modelo estavam no Cache API antes da limpeza e zero depois. Foram preservados um registro de outro modelo no mesmo cache e um cache separado. Nenhum download foi iniciado pela exclusão; uma consulta posterior exigiu carregar novamente. O recarregamento real solicitou os pesos e terminou com sucesso. Resultado em `browser-ai-results.json`, campo `cacheDeletion`.
+
+O teste não afirma apagamento de cache HTTP global ou exclusão segura do disco. Esses arquivos temporários são controlados pelo navegador. Em outras abas, uma nova utilização pode voltar a salvar o modelo.

@@ -1,7 +1,7 @@
 {
   "model": "Xenova/multilingual-e5-small",
   "runtime": "Transformers.js 3.8.1 / WASM / q8",
-  "loadMs": 9596,
+  "loadMs": 9414,
   "results": [
     {
       "question": "Como remarcar uma consulta?",
@@ -100,7 +100,7 @@
       "expected": "POP-03",
       "allowAbstain": false,
       "actual": "POP-03",
-      "ms": 66,
+      "ms": 65,
       "ranking": [
         {
           "id": "POP-03",
@@ -192,7 +192,7 @@
       "expected": "POP-02",
       "allowAbstain": true,
       "actual": null,
-      "ms": 66,
+      "ms": 65,
       "ranking": [
         {
           "id": "OUT-FOOD",
@@ -238,7 +238,7 @@
       "expected": "POP-03",
       "allowAbstain": false,
       "actual": "POP-03",
-      "ms": 65,
+      "ms": 66,
       "ranking": [
         {
           "id": "POP-03",
@@ -330,7 +330,7 @@
       "expected": null,
       "allowAbstain": false,
       "actual": null,
-      "ms": 66,
+      "ms": 65,
       "ranking": [
         {
           "id": "OUT-PARK",
@@ -376,7 +376,7 @@
       "expected": "POP-05",
       "allowAbstain": false,
       "actual": "POP-05",
-      "ms": 65,
+      "ms": 66,
       "ranking": [
         {
           "id": "POP-05",
@@ -422,7 +422,7 @@
       "expected": null,
       "allowAbstain": false,
       "actual": null,
-      "ms": 66,
+      "ms": 65,
       "ranking": [
         {
           "id": "OUT-SCIENCE",
@@ -556,6 +556,13 @@
       "text": "IA no navegador · busca semânticaRevisão humana necessáriaNão encontrei um procedimento com correspondência suficiente. Reformule a pergunta ou encaminhe para revisão humana.A consulta por significado não selecionou uma fonte. Nenhuma orientação foi inventada."
     }
   ],
+  "cacheDeletion": {
+    "beforeCount": 4,
+    "afterCount": 0,
+    "unrelatedDataPreserved": true,
+    "noAutomaticDownload": true,
+    "reloadSucceeded": true
+  },
   "noNetworkAfterLoad": true,
   "requestHosts": [
     "127.0.0.1:18766",
