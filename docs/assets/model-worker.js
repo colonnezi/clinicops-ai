@@ -1,5 +1,6 @@
 import {knowledge} from './core.js';
-import {MODEL,outOfScope,rankSources,chooseSource} from './semantic.js';
+import {chooseHybridSources} from './hybrid.js';
+import {MODEL,outOfScope,rankSources} from './semantic.js';
 const documents=[...knowledge,...outOfScope];
 let extractor;
 let vectors;
@@ -35,8 +36,8 @@ self.onmessage=async({data})=>{
       if(typeof question!=='string'||!question.trim()||question.length>1500)throw new Error('Pergunta inválida.');
       const output=await extractor(`query: ${question}`,{pooling:'mean',normalize:true});
       const ranked=rankSources(Array.from(output.data),vectors,documents);
-      const sources=chooseSource(ranked);
-      self.postMessage({id,type:'result',sources,ranking:ranked.map(({id,score})=>({id,score}))});
+      const {sources,reason}=chooseHybridSources(question,ranked);
+      self.postMessage({id,type:'result',sources,reason,ranking:ranked.map(({id,score})=>({id,score}))});
     }else throw new Error('Operação desconhecida.');
   }catch(error){
     if(type==='load'){initializing=undefined;extractor=undefined;vectors=undefined;}

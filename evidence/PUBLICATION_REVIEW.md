@@ -27,3 +27,7 @@ Os novos módulos, testes, documentos e relatórios da busca semântica foram re
 ## Atualização do botão de exclusão
 
 Foram revisados o novo módulo de limpeza, os testes e a documentação. A operação usa apenas o armazenamento do próprio navegador: não envia dados, não usa credenciais e não solicita exclusão global do domínio. As URLs de teste são públicas ou fictícias; nenhum dado pessoal foi acrescentado. As imagens continuam mostrando somente a interface.
+
+## Atualização da recuperação por intenção
+
+Novos módulos de intenção e ranking, frases sintéticas de teste e resultados foram revisados. O modelo e os provedores de download permanecem os mesmos. A nova análise é inteiramente local; não introduz chamadas de rede, credenciais ou dados de pacientes. As capturas continuam limitadas à interface do protótipo.

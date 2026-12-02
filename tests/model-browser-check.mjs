@@ -1,3 +1,4 @@
+import {retrievalCases} from './retrieval-cases.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -33,23 +34,24 @@ try{
     ['Como remarcar uma consulta?','POP-01'],
     ['Como tratar uma guia sem autorização do convênio?','POP-02'],
     ['Como solicitar segunda via de boleto?','POP-03'],
-    ['Quero mudar o dia do meu atendimento.','POP-01',true],
-    ['A operadora ainda não liberou a autorização da guia.','POP-02',true],
+    ['Quero mudar o dia do meu atendimento.','POP-01'],
+    ['A operadora ainda não liberou a autorização da guia.','POP-02'],
     ['Preciso de outra cópia da cobrança para pagar.','POP-03'],
     ['Esqueci minha senha e não consigo acessar o sistema.','POP-04'],
-    ['Meu usuário não entra no programa da clínica.',null],
+    ['Meu usuário não entra no programa da clínica.','POP-04'],
     ['Quais são as regras de privacidade dos dados?','POP-05'],
     ['Como funciona a fusão nuclear no Sol?',null],
     ['Como preparar um bolo de chocolate?',null],
     ['Como conseguir desconto no estacionamento?',null],
   ];
+  for(const entry of retrievalCases){if(!cases.some(([q])=>q===entry[0]))cases.push(entry);}
   const results=[];
   for(const [question,expected,allowAbstain=false] of cases){
     const start=Date.now();await page.locator('#question').fill(question);await page.locator('#ask-button').click();
     await page.locator('#ask-button').waitFor({state:'visible'});
     await page.waitForFunction(()=>!document.getElementById('ask-button').disabled);
     const text=await page.locator('#answer').textContent();const match=/POP-\d+/.exec(text)?.[0]??null;
-    results.push({question,expected,allowAbstain,actual:match,ms:Date.now()-start,ranking:await page.evaluate(()=>window.__modelResults.at(-1)?.ranking),text});console.log(JSON.stringify(results.at(-1)));
+    results.push({question,expected,allowAbstain,actual:match,ms:Date.now()-start,ranking:await page.evaluate(()=>window.__modelResults.at(-1)?.ranking),reason:await page.evaluate(()=>window.__modelResults.at(-1)?.reason),text});console.log('CONSULTA',question,'=>',match??'revisão humana');
   }
   const afterLoad=requests.length;
   await page.locator('#question').fill('Como remarcar uma consulta?');await page.locator('#ask-button').click();await page.waitForFunction(()=>!document.getElementById('ask-button').disabled);

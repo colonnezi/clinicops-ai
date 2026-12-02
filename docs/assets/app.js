@@ -1,3 +1,4 @@
+import {analyzeIntent} from './intent.js';
 import {deleteModelCache} from './model-cache.js';
 import {BrowserModel} from './browser-model.js';
 import {knowledge,retrieve,classify,estimate,decide,seed} from './core.js';
@@ -67,7 +68,7 @@ $('delete-model').addEventListener('click',async()=>{
 $('assistant-mode').addEventListener('change',()=>{
   const browser=document.querySelector('[name=mode]:checked').value==='browser';
   $('model-panel').hidden=!browser;
-  $('mode-note').textContent=browser?'IA real para localizar procedimentos por significado. Não gera respostas livres e não depende de um computador servidor.':'A demo recupera trechos escritos previamente por palavras-chave; não usa um modelo de IA.';
+  $('mode-note').textContent=browser?'IA real para localizar procedimentos por significado. Não gera respostas livres e não depende de um computador servidor.':'A busca considera expressões e relações entre ação e objeto, sem usar um modelo de IA.';
   $('answer').replaceChildren(el('p','Faça uma nova consulta para usar o modo selecionado.'));
 });
 document.querySelectorAll('[data-question]').forEach(button=>button.addEventListener('click',()=>{$('question').value=button.dataset.question;$('question').focus();}));
@@ -78,16 +79,17 @@ $('ask-form').addEventListener('submit',async event=>{
   document.querySelectorAll('[name=mode]').forEach(input=>input.disabled=true);
   answer.replaceChildren(el('p','Consultando procedimentos…'));
   try{
-    let docs,label;
+    let docs,label,reason='';
     const clinical=classify(question).rule==='guardrail-clinico';
     if(clinical){docs=[knowledge[4]];label='Limite de escopo · sem inferência';}
     else if(mode==='browser'){
-      const result=await model.search(question);docs=result.sources;label='IA no navegador · busca semântica';
-    }else{docs=retrieve(question);label='Consulta por palavras-chave · sem IA generativa';}
+      const result=await model.search(question);docs=result.sources;reason=result.reason;label='IA no navegador · busca por intenção e significado';
+    }else{docs=retrieve(question);reason=analyzeIntent(question).status;label='Consulta por expressões · sem modelo de IA';}
     answer.replaceChildren(el('span',label,'badge'));
     answer.append(el('h3',docs.length?'Procedimento encontrado':'Revisão humana necessária'));
-    answer.append(el('p',docs.length?docs.map(doc=>doc.text).join('\n\n'):'Não encontrei um procedimento com correspondência suficiente. Reformule a pergunta ou encaminhe para revisão humana.'));
-    if(mode==='browser'&&!clinical)answer.append(el('p',docs.length?'A IA selecionou o procedimento; o texto acima é reproduzido da fonte. A correspondência pode estar errada: confira o documento.':'A consulta por significado não selecionou uma fonte. Nenhuma orientação foi inventada.','footnote'));
+    const missing=reason==='ambiguous'?'Identifiquei mais de um assunto possível. Especifique uma ação e faça uma pergunta por vez.':reason==='negated'?'Sua frase indica que não deseja realizar essa ação. Diga qual procedimento você precisa consultar.':'Não encontrei um procedimento com correspondência suficiente. Reformule a pergunta ou encaminhe para revisão humana.';
+    answer.append(el('p',docs.length?docs.map(doc=>doc.text).join('\n\n'):missing));
+    if(mode==='browser'&&!clinical)answer.append(el('p',docs.length?'A busca combinou intenção e significado para selecionar o procedimento; o texto acima é reproduzido da fonte. A correspondência pode estar errada: confira o documento.':'A consulta por significado não selecionou uma fonte. Nenhuma orientação foi inventada.','footnote'));
     if(docs.length){
       const sources=el('div',undefined,'source');sources.append(el('strong','Fontes recuperadas (procedimentos fictícios)'));
       for(const doc of docs)sources.append(el('p',`${doc.id} · ${doc.title}`));answer.append(sources);

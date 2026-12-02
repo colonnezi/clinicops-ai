@@ -19,7 +19,7 @@ A interface usa HTML, CSS e JavaScript. O modo por palavras-chave não carrega b
 ## O que explorar
 
 1. **Visão geral:** distribuição da fila e contadores da sessão.
-2. **Assistente:** pergunte “Como remarcar uma consulta?”. Você pode escolher palavras-chave ou IA no navegador. Os dois modos exibem trechos dos procedimentos e suas fontes; não geram texto livre.
+2. **Assistente:** pergunte “Como remarcar uma consulta?”. Você pode escolher palavras-chave ou IA no navegador. Os dois modos exibem trechos dos procedimentos e suas fontes; não geram texto livre. A busca por regras e a classificação da fila usam a mesma análise contextual.
 3. **Solicitações:** classifique “Preciso de segunda via do boleto”, aprove ou rejeite. A decisão atualiza fila, indicadores e eventos. Não há envio externo.
 4. **Impacto:** altere volume, tempos e custo/hora. O cenário inicial calcula 600 × (8 − 5) ÷ 60 = 30 horas/mês e R$ 1.050 de valor equivalente. São premissas hipotéticas, sem comprovação de economia real; custos tecnológicos não foram descontados.
 5. **Governança:** inspecione o histórico e exporte a sessão em JSON.
@@ -28,7 +28,7 @@ A interface usa HTML, CSS e JavaScript. O modo por palavras-chave não carrega b
 
 No assistente, selecione **IA no navegador · experimental** e clique em **Carregar IA no navegador**. O download só começa depois desse clique. O modelo é `Xenova/multilingual-e5-small`, versão quantizada q8, revisão fixa `761b726dd34fb83930e26aab4e9ac3899aa1fa78`.
 
-O modelo produz embeddings da pergunta e dos cinco procedimentos. O sistema compara esses vetores com a base e com exemplos de assuntos fora do escopo, e apresenta o texto original da fonte com melhor correspondência. **É busca semântica com IA, não chat generativo.** Não há treinamento próprio, inferência remota, chamada ao computador do autor ou envio da pergunta a uma API. A classificação da fila continua por regras e a aprovação continua humana.
+O modelo produz embeddings da pergunta e dos cinco procedimentos. A busca híbrida combina essa comparação com expressões, proximidade entre ação e objeto, negações e possíveis pedidos múltiplos. Também compara assuntos fora do escopo e apresenta o texto original da fonte selecionada. **É busca semântica com IA, não chat generativo.** Não há treinamento próprio, inferência remota, chamada ao computador do autor ou envio da pergunta a uma API. A classificação da fila continua por regras e a aprovação continua humana.
 
 O runtime Transformers.js 3.8.1 é carregado de jsDelivr; modelo e tokenizer vêm de Hugging Face e seus servidores de arquivos. Esses provedores recebem IP e dados normais de conexão durante os downloads. A aplicação não envia perguntas a eles. O modelo pesa cerca de 118 MB; com runtime e tokenizer, reserve aproximadamente 160 MB de download inicial. O cache depende do navegador e pode ser removido por ele; não se promete funcionamento offline completo.
 
@@ -36,7 +36,7 @@ A execução usa CPU/WebAssembly em um Web Worker com uma thread. Não exige GPU
 
 A limpeza não apaga histórico, cookies, cache HTTP geral nem os arquivos compartilhados do runtime. Outras abas usando o mesmo modelo podem recriar o cache; feche-as antes de limpar se necessário. Uma nova utilização exige clicar em carregar e pode aproveitar arquivos temporários gerenciados pelo próprio navegador. O botão fica indisponível durante download e consulta; cancele o download primeiro.
 
-A resposta só é selecionada quando a similaridade alcança 0,82 e a diferença entre os dois primeiros documentos alcança 0,005. São heurísticas exploratórias calibradas em poucos exemplos sintéticos, **não probabilidade de acerto nem avaliação independente**. Resultado ambíguo ou fraco pede revisão. Alguns termos clínicos são barrados por regras antes da inferência; isso não é um detector clínico completo. Confira sempre a fonte.
+No ranking híbrido, termos fracos recebem bônus limitado (até 0,06). Uma relação explícita entre ação e objeto pode corrigir o ranking se o procedimento correspondente tiver similaridade de pelo menos 0,78. Nos demais casos, exige-se similaridade original mínima de 0,82 e margem híbrida mínima de 0,005. Negação de intenção, pedidos conflitantes ou assuntos externos identificados pedem revisão. Esses valores são heurísticas exploratórias, **não probabilidade de acerto nem avaliação independente**. Resultado ambíguo ou fraco pede revisão. Alguns termos clínicos são barrados por regras antes da inferência; isso não é um detector clínico completo. Confira sempre a fonte.
 
 ## Código legado do backend
 
@@ -62,6 +62,8 @@ Antes do primeiro envio foi realizada uma [revisão de dados sensíveis](evidenc
 ```text
 Navegador / docs
   ├── core.js: classificação, recuperação, cálculo e decisões puras
+  ├── intent.js: expressões, proximidade entre ação e objeto e negações
+  ├── hybrid.js: combinação entre evidência lexical e similaridade
   ├── app.js: estado efêmero, navegação, renderização e exportação
   └── IA opcional → Web Worker → Transformers.js / WASM
                                └── embeddings E5 → trecho do procedimento
@@ -103,3 +105,9 @@ npm run test:model
 ```
 
 Requer conexão para baixar o modelo. Abre um servidor estático temporário na porta 18766 e o encerra ao final. Testa perguntas sintéticas em português, abstenção, carregamento opcional, descarregamento e ausência de tráfego de consulta após a inicialização. Resultado em `evidence/browser-ai-results.json`; não representa benchmark geral.
+
+### Busca por intenção e significado
+
+O agrupamento de palavras é feito por heurísticas locais: “mudar” + “dia” + “atendimento” pesa mais que a menção isolada de “consulta”. A proximidade é avaliada dentro da mesma oração. “Mudar a senha antes da consulta” privilegia o objeto “senha”; “mudar a data do pagamento” leva ao financeiro. Sujeitos genéricos como “eu” não recebem bônus artificial. Expressões de negação de intenção (“não quero”) são distinguidas de dificuldade de execução (“não consigo”). Pedidos múltiplos podem exigir reformulação.
+
+Não se alteraram os pesos nem a atenção do transformer; a camada de recuperação foi aprimorada. Não é um parser gramatical completo, nem há compreensão garantida de toda frase portuguesa. A implementação não exige novos pesos de modelo ou backend. Casos exploratórios em `tests/retrieval-cases.mjs`; resultados com o modelo real em `evidence/browser-ai-results.json`.

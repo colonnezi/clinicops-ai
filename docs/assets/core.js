@@ -1,3 +1,4 @@
+import {lexicalSources,analyzeIntent} from './intent.js';
 export const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export const knowledge = [
   {id:'POP-01', title:'Agendamento e remarcação', terms:['agenda','agendamento','remarcar','remarcacao','consulta','horario'], text:'Confirme a disponibilidade na agenda, apresente os horários e aguarde a confirmação do solicitante. Remarcações devem preservar o histórico do atendimento. Não prometa disponibilidade sem consultar a recepção.'},
@@ -6,27 +7,18 @@ export const knowledge = [
   {id:'POP-04', title:'Suporte de sistemas', terms:['senha','sistema','acesso','computador','login','impressora'], text:'Registre o sistema afetado e uma descrição sem dados pessoais. Encaminhe para o suporte de TI. Nunca peça a senha do usuário; redefinições devem seguir o procedimento de identificação da organização.'},
   {id:'POP-05', title:'Privacidade e escopo', terms:['privacidade','dados','lgpd','prontuario','diagnostico','exame','medicamento'], text:'Este protótipo atende somente rotinas administrativas fictícias. Não insira dados de pacientes, prontuários ou informações clínicas. Questões de diagnóstico, exames e tratamento exigem profissional habilitado e ficam fora do escopo.'}
 ];
-const routes = [
-  ['Recepção',['agenda','agendamento','remarcar','consulta','horario']],
-  ['Faturamento',['convenio','guia','glosa','autorizacao','faturamento']],
-  ['Financeiro',['boleto','pagamento','cobranca','nota fiscal','reembolso']],
-  ['Tecnologia',['senha','sistema','login','impressora','acesso']]
-];
 const clinical = /\b(diagnostico|medicamento|dose|dor|sangramento|tratamento|febre)\b/;
 export function classify(text) {
   const value = normalize(text);
   if (clinical.test(value)) return {department:'Revisão humana', reason:'Conteúdo clínico fora do escopo administrativo.', rule:'guardrail-clinico'};
-  const scores = routes.map(([department, terms])=>({department, score:terms.filter(term=>new RegExp(`\\b${term}\\b`).test(value)).length}));
-  const max = Math.max(...scores.map(x=>x.score));
-  const winners = scores.filter(x=>x.score===max);
-  if (!max || winners.length !== 1) return {department:'Revisão humana', reason:'Assunto ambíguo ou sem regra correspondente.', rule:'fallback'};
-  return {department:winners[0].department, reason:`${max} termo(s) de regra identificado(s); decisão sujeita a revisão.`, rule:'palavras-chave-v1'};
+  const intent=analyzeIntent(text);
+  const departments={'POP-01':'Recepção','POP-02':'Faturamento','POP-03':'Financeiro','POP-04':'Tecnologia'};
+  if(!intent.id||!departments[intent.id])return {department:'Revisão humana',reason:'Assunto ambíguo, negado ou fora das rotinas de encaminhamento.',rule:'fallback'};
+  return {department:departments[intent.id],reason:intent.status==='strong'?'Relação entre ação e objeto identificada; exige revisão humana.':'Termos administrativos identificados; exige revisão humana.',rule:'intencao-v2'};
 }
 export function retrieve(question) {
-  const query = normalize(question);
-  const ranked = knowledge.map(doc=>({...doc,score:doc.terms.filter(term=>query.includes(term)).length})).filter(doc=>doc.score>0).sort((a,b)=>b.score-a.score);
-  if (clinical.test(query)) return [knowledge[4]];
-  return ranked.slice(0,2);
+  if (clinical.test(normalize(question))) return [knowledge[4]];
+  return lexicalSources(question,knowledge);
 }
 export function estimate({volume, manualMinutes, assistedMinutes, hourlyCost}) {
   const values = [volume,manualMinutes,assistedMinutes,hourlyCost];

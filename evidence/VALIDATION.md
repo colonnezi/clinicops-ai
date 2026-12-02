@@ -47,3 +47,13 @@ O botão foi adicionado junto ao carregamento. A busca e os limiares de seleçã
 `npm run test:model`: modelo real carregado no Chromium; quatro arquivos deste modelo estavam no Cache API antes da limpeza e zero depois. Foram preservados um registro de outro modelo no mesmo cache e um cache separado. Nenhum download foi iniciado pela exclusão; uma consulta posterior exigiu carregar novamente. O recarregamento real solicitou os pesos e terminou com sucesso. Resultado em `browser-ai-results.json`, campo `cacheDeletion`.
 
 O teste não afirma apagamento de cache HTTP global ou exclusão segura do disco. Esses arquivos temporários são controlados pelo navegador. Em outras abas, uma nova utilização pode voltar a salvar o modelo.
+
+## Atualização: busca híbrida por intenção
+
+A consulta por regras e a triagem da fila passaram a usar expressões e relações próximas entre ação e objeto na mesma oração, com tratamento limitado de negação de intenção, questões externas e múltiplos pedidos. O modo com IA combina essa evidência com os vetores do mesmo E5 pequeno. Não há alteração de pesos do transformer, parser sintático completo ou novo modelo.
+
+`npm test`: 59 testes aprovados. Incluem 34 frases de aceitação, contexto de ação/objeto, variação do sujeito, repetição, separação por oração, negação, ambiguidade, correspondência semântica mínima e consistência da fila.
+
+`npm run test:browser`: 13 verificações aprovadas. `npm run test:model`: 41 perguntas com modelo real tiveram o resultado esperado, incluindo encaminhamento e recusa. As três perguntas administrativas antes recusadas agora selecionam POP-01, POP-02 e POP-04. A busca ainda pede esclarecimento para múltiplas intenções e não oferece procedimentos para bolo, turismo ou astronomia. A checagem de ausência de envio das perguntas pela rede e o teste de exclusão/recarregamento do modelo continuam na suíte.
+
+Esse é um conjunto exploratório construído durante o desenvolvimento, não um benchmark independente nem alegação de acurácia geral. O código emprega limiares e regras explícitos; outras negações, gírias, erros de digitação, referências distantes ou frases complexas podem falhar. Comparações de similaridade são sinais de recuperação, não probabilidades.
