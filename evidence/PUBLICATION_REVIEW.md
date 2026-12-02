@@ -31,3 +31,11 @@ Foram revisados o novo módulo de limpeza, os testes e a documentação. A opera
 ## Atualização da recuperação por intenção
 
 Novos módulos de intenção e ranking, frases sintéticas de teste e resultados foram revisados. O modelo e os provedores de download permanecem os mesmos. A nova análise é inteiramente local; não introduz chamadas de rede, credenciais ou dados de pacientes. As capturas continuam limitadas à interface do protótipo.
+
+## Preparação de estatísticas
+
+Foram revisados os módulos de telemetria, testes e aviso de privacidade. A configuração permanece desativada e sem código de conta até a verificação do proprietário. Não há credenciais nem chave de API. Campos enviados são constantes e códigos genéricos de origem permitidos; os testes verificaram ausência de texto privado, URL completa, referrer e cookies. Não houve envio ao provedor real durante os testes. A ativação futura muda o fluxo de dados técnicos para GoatCounter e deve ser conferida no painel privado antes de considerar a tarefa concluída.
+
+## Configuração do painel do proprietário
+
+O código público `colonnezi` foi verificado em sessão autenticada e definido como destino da integração. Nenhum e-mail, senha, link de confirmação ou credencial da conta foi copiado para o projeto. A privacidade do painel foi conferida e a coleta foi reduzida às estatísticas agregadas necessárias. As capturas versionadas continuam mostrando somente a aplicação de demonstração.

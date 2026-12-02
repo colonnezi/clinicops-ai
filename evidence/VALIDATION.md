@@ -57,3 +57,15 @@ A consulta por regras e a triagem da fila passaram a usar expressões e relaçõ
 `npm run test:browser`: 13 verificações aprovadas. `npm run test:model`: 41 perguntas com modelo real tiveram o resultado esperado, incluindo encaminhamento e recusa. As três perguntas administrativas antes recusadas agora selecionam POP-01, POP-02 e POP-04. A busca ainda pede esclarecimento para múltiplas intenções e não oferece procedimentos para bolo, turismo ou astronomia. A checagem de ausência de envio das perguntas pela rede e o teste de exclusão/recarregamento do modelo continuam na suíte.
 
 Esse é um conjunto exploratório construído durante o desenvolvimento, não um benchmark independente nem alegação de acurácia geral. O código emprega limiares e regras explícitos; outras negações, gírias, erros de digitação, referências distantes ou frases complexas podem falhar. Comparações de similaridade são sinais de recuperação, não probabilidades.
+
+## Preparação de telemetria — ainda desativada
+
+A integração foi preparada com campos fixos e campanha permitida (`c01` a `c20`), sem encaminhar conteúdo do usuário, URL completa ou referrer. A configuração está desativada e sem código de conta, aguardando cadastro e verificação do proprietário. Não foi feita validação de dados recebidos por um painel real e não se alega coleta ativa.
+
+`npm test`: 67 testes aprovados. Oito novos testes cobrem sanitização, eventos permitidos e deduplicação, ambiente de produção, conta desligada, DNT/GPC, opt-out persistente e falhas de envio/armazenamento. `node tests/telemetry-browser-check.mjs`: validação em navegador com páginas locais sob origem de produção simulada, conta fictícia e destino de contagem interceptado. Verificou visita, interação por campanha, ausência de texto privado/referrer/cookies e opt-out após recarregar. Nenhum dado foi enviado ao GoatCounter pelos testes. A suíte de interface existente também passou com a coleta desativada.
+
+## Ativação no painel do proprietário
+
+Foi conferida na conta autenticada a propriedade do código público `colonnezi`, em `colonnezi.goatcounter.com`. O painel está restrito a usuários autenticados. A coleta individual de pageviews estava desligada; foram desligados os detalhamentos de User-Agent/sistema, tamanho de tela, país e região. Idioma já estava desligado. Sessões e referências permanecem habilitadas para contagem agregada e códigos de candidatura. O serviço ainda exibia uma solicitação de confirmação do e-mail do proprietário no momento da configuração.
+
+A configuração do site foi ativada para esse código. O parâmetro reservado `origem=teste` identifica a validação da integração; acessos com esse código não devem ser interpretados como visitas de recrutadores. Os 67 testes de lógica, o teste de telemetria com destino interceptado e as 13 verificações da interface passaram antes da publicação. O recebimento no painel real será verificado após o deploy; esta anotação, por si só, não confirma recebimento.

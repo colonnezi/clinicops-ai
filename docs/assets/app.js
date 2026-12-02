@@ -1,8 +1,11 @@
+import {Telemetry} from './telemetry.js';
+import {telemetryConfig} from './telemetry-config.js';
 import {analyzeIntent} from './intent.js';
 import {deleteModelCache} from './model-cache.js';
 import {BrowserModel} from './browser-model.js';
 import {knowledge,retrieve,classify,estimate,decide,seed} from './core.js';
 const $ = id => document.getElementById(id);
+const telemetry=new Telemetry(telemetryConfig);
 const state = {items:seed.map(x=>({...x})),queries:0,events:[],next:1046};
 const money = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const number = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:1});
@@ -10,7 +13,7 @@ function el(tag,text,className){const node=document.createElement(tag);if(text!=
 function log(action){state.events.unshift({time:new Date().toISOString(),action}); renderAudit();}
 function toast(message){$('toast').textContent=message;$('toast').classList.add('visible');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').classList.remove('visible'),3500);}
 const titles={overview:'Visão geral',assistant:'Assistente',queue:'Solicitações',impact:'Simulador de impacto',governance:'Governança'};
-function navigate(page,focus=false){if(!titles[page])page='overview';document.querySelectorAll('.page').forEach(node=>node.hidden=node.id!==page);document.querySelectorAll('.nav').forEach(node=>{node.classList.toggle('active',node.dataset.page===page);if(node.dataset.page===page)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current');});$('breadcrumb').textContent=titles[page];document.title=`ClinicOps AI · ${titles[page]}`;if(focus)$('main').focus();}
+function navigate(page,focus=false){if(!titles[page])page='overview';document.querySelectorAll('.page').forEach(node=>node.hidden=node.id!==page);document.querySelectorAll('.nav').forEach(node=>{node.classList.toggle('active',node.dataset.page===page);if(node.dataset.page===page)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current');});$('breadcrumb').textContent=titles[page];document.title=`ClinicOps AI · ${titles[page]}`;if(focus)$('main').focus();if(page==='assistant')telemetry.record('assistant_opened');}
 document.querySelectorAll('[data-page],[data-goto]').forEach(node=>node.addEventListener('click',()=>{location.hash=node.dataset.page||node.dataset.goto;}));
 window.addEventListener('hashchange',()=>navigate(location.hash.slice(1),true));navigate(location.hash.slice(1));
 for(const doc of knowledge){const details=el('details');details.append(el('summary',`${doc.id} · ${doc.title}`),el('p',doc.text));$('knowledge-list').append(details);}
@@ -19,7 +22,7 @@ function renderQueue(){const filter=$('status-filter').value;const tbody=$('requ
 function renderAudit(){const list=$('audit-list');list.replaceChildren();for(const event of state.events){const item=el('li',event.action);const date=new Date(event.time);const time=el('time',date.toLocaleString('pt-BR'));time.dateTime=event.time;item.prepend(time);list.append(item);}}
 function render(){renderMetrics();renderQueue();}
 $('status-filter').addEventListener('change',renderQueue);
-$('request-form').addEventListener('submit',event=>{event.preventDefault();const text=$('request-text').value.trim();if(!text){toast('Descreva uma solicitação fictícia.');return;}const result=classify(text);const item={id:`REQ-${state.next++}`,text,...result,status:'Pendente'};state.items.unshift(item);log(`${item.id}: triagem por regras para ${result.department}.`);$('status-filter').value='all';$('request-form').reset();render();toast('Solicitação adicionada para revisão.');});
+$('request-form').addEventListener('submit',event=>{event.preventDefault();const text=$('request-text').value.trim();if(!text){toast('Descreva uma solicitação fictícia.');return;}const result=classify(text);const item={id:`REQ-${state.next++}`,text,...result,status:'Pendente'};state.items.unshift(item);log(`${item.id}: triagem por regras para ${result.department}.`);$('status-filter').value='all';$('request-form').reset();render();toast('Solicitação adicionada para revisão.');telemetry.record('request_classified');});
 const model=new BrowserModel(progress=>{
   if(progress.status==='progress' && Number.isFinite(progress.progress)){
     $('model-progress').hidden=false;$('model-progress').value=progress.progress;
@@ -42,7 +45,7 @@ function modelControls(){
 $('load-model').addEventListener('click',async()=>{
   if(loading||model.ready)return;
   loading=true;modelControls();$('model-status').textContent='Carregando arquivos da IA. A primeira utilização pode levar alguns minutos…';
-  try{await model.load();$('model-status').textContent='IA pronta. Processamento neste navegador, sem servidor de inferência.';log('Modelo de busca semântica carregado no navegador.');}
+  try{await model.load();$('model-status').textContent='IA pronta. Processamento neste navegador, sem servidor de inferência.';log('Modelo de busca semântica carregado no navegador.');telemetry.record('model_ready');}
   catch(error){$('model-status').textContent=error.message;log('Modelo no navegador não carregado.');}
   finally{loading=false;$('model-progress').hidden=true;modelControls();}
 });
@@ -103,3 +106,15 @@ $('impact-form').addEventListener('submit',calculate);calculate();
 function exportSession(){log('Exportação da sessão solicitada.');const payload={project:'ClinicOps AI',synthetic:true,exportedAt:new Date().toISOString(),items:state.items,queries:state.queries,events:state.events};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const link=el('a');link.href=url;link.download='clinicops-sessao-sintetica.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Sessão exportada em JSON.');}
 $('export-overview').addEventListener('click',exportSession);$('export-audit').addEventListener('click',exportSession);
 log('Sessão iniciada com cinco solicitações sintéticas.');render();
+
+function renderTelemetry(){
+  const status=telemetry.status();
+  $('telemetry-toggle').checked=status.enabled;
+  $('telemetry-toggle').disabled=!status.configured||!status.production||status.privacy;
+  $('telemetry-status').textContent=!status.configured?'Estatísticas ainda não ativadas.':status.privacy?'Estatísticas desativadas pelo sinal de privacidade do navegador.':!status.production?'Estatísticas desativadas neste ambiente.':status.enabled?'Estatísticas de uso permitidas neste navegador.':'Estatísticas de uso desativadas neste navegador.';
+}
+$('telemetry-toggle').addEventListener('change',()=>{
+  telemetry.setEnabled($('telemetry-toggle').checked);renderTelemetry();
+  if(telemetry.status().enabled)telemetry.record('visit');
+});
+renderTelemetry();telemetry.record('visit');

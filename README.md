@@ -111,3 +111,7 @@ Requer conexão para baixar o modelo. Abre um servidor estático temporário na 
 O agrupamento de palavras é feito por heurísticas locais: “mudar” + “dia” + “atendimento” pesa mais que a menção isolada de “consulta”. A proximidade é avaliada dentro da mesma oração. “Mudar a senha antes da consulta” privilegia o objeto “senha”; “mudar a data do pagamento” leva ao financeiro. Sujeitos genéricos como “eu” não recebem bônus artificial. Expressões de negação de intenção (“não quero”) são distinguidas de dificuldade de execução (“não consigo”). Pedidos múltiplos podem exigir reformulação.
 
 Não se alteraram os pesos nem a atenção do transformer; a camada de recuperação foi aprimorada. Não é um parser gramatical completo, nem há compreensão garantida de toda frase portuguesa. A implementação não exige novos pesos de modelo ou backend. Casos exploratórios em `tests/retrieval-cases.mjs`; resultados com o modelo real em `evidence/browser-ai-results.json`.
+
+## Estatísticas de visitas
+
+A integração usa o painel privado https://colonnezi.goatcounter.com/, com coleta agregada e opção de desativação para o visitante. Ela permite contar visitas e interações por códigos genéricos de candidatura, sem enviar o conteúdo das perguntas ou solicitações. Não identifica recrutadores. Configuração, campos transmitidos, links por candidatura e exclusão dos próprios acessos estão em [docs/TELEMETRY.md](docs/TELEMETRY.md). Teste isolado: `npm run test:telemetry`; o teste usa um provedor simulado e não gera estatísticas reais.
