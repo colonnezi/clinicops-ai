@@ -1,0 +1,16 @@
+{
+  "status_code": 200,
+  "response": {
+    "answer": "Para remarcar uma consulta, você deve seguir os procedimentos abaixo:\n\n1. Acesse o sistema de agendamento da clínica.\n2. Localize a consulta que deseja remarcar.\n3. Clique em \"Remarcar\" ou \"Alterar Horário\".\n4. Selecione um novo horário disponível.\n5. Confirme a nova data e horário.\n6. Selecione o motivo da remarcação (por exemplo, mudança de horário, mudança de local, etc.).\n7. Clique em \"Confirmar\".\n\nSe você não encontrar um horário disponível, entre em contato com a recepção para agendar uma nova consulta.",
+    "sources": [
+      {
+        "id": "POP-01",
+        "title": "Agendamento e remarcação",
+        "text": "Confirme a disponibilidade na agenda, apresente os horários e aguarde a confirmação do solicitante. Remarcações devem preservar o histórico do atendimento. Não prometa disponibilidade sem consultar a recepção."
+      }
+    ],
+    "mode": "ollama",
+    "model": "qwen2.5-coder:3b"
+  },
+  "note": "Teste de integração local com modelo já instalado; não avalia qualidade geral."
+}

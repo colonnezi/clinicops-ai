@@ -1,0 +1,68 @@
+[
+  {
+    "id": "POP-01",
+    "title": "Agendamento e remarcação",
+    "terms": [
+      "agenda",
+      "agendamento",
+      "remarcar",
+      "remarcacao",
+      "consulta",
+      "horario"
+    ],
+    "text": "Confirme a disponibilidade na agenda, apresente os horários e aguarde a confirmação do solicitante. Remarcações devem preservar o histórico do atendimento. Não prometa disponibilidade sem consultar a recepção."
+  },
+  {
+    "id": "POP-02",
+    "title": "Faturamento e convênios",
+    "terms": [
+      "convenio",
+      "guia",
+      "faturamento",
+      "autorizacao",
+      "glosa"
+    ],
+    "text": "A equipe de faturamento confere a guia, a cobertura contratual e as pendências de autorização. Registre a solicitação e encaminhe para análise humana. Esta demonstração não consulta operadoras nem confirma cobertura."
+  },
+  {
+    "id": "POP-03",
+    "title": "Financeiro e segunda via",
+    "terms": [
+      "boleto",
+      "pagamento",
+      "financeiro",
+      "cobranca",
+      "nota fiscal",
+      "segunda via",
+      "reembolso"
+    ],
+    "text": "Solicitações de segunda via, comprovante ou cobrança devem ser conferidas pelo financeiro. A emissão exige validação do cadastro no sistema oficial. Nunca solicite dados bancários neste assistente."
+  },
+  {
+    "id": "POP-04",
+    "title": "Suporte de sistemas",
+    "terms": [
+      "senha",
+      "sistema",
+      "acesso",
+      "computador",
+      "login",
+      "impressora"
+    ],
+    "text": "Registre o sistema afetado e uma descrição sem dados pessoais. Encaminhe para o suporte de TI. Nunca peça a senha do usuário; redefinições devem seguir o procedimento de identificação da organização."
+  },
+  {
+    "id": "POP-05",
+    "title": "Privacidade e escopo",
+    "terms": [
+      "privacidade",
+      "dados",
+      "lgpd",
+      "prontuario",
+      "diagnostico",
+      "exame",
+      "medicamento"
+    ],
+    "text": "Este protótipo atende somente rotinas administrativas fictícias. Não insira dados de pacientes, prontuários ou informações clínicas. Questões de diagnóstico, exames e tratamento exigem profissional habilitado e ficam fora do escopo."
+  }
+]

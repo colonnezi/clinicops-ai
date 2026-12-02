@@ -1,0 +1,21 @@
+# Revisão pré-publicação — 02/12/2026
+
+## Escopo
+
+Foram examinados os 24 arquivos originalmente versionados, os 24 blobs alcançáveis do histórico inicial, os metadados do commit, os relatórios de teste, as fontes de dados sintéticos, os manifests de dependências e as duas capturas de tela. Não havia arquivos extras não ignorados. Este relatório e as exclusões adicionais foram revisados antes do envio.
+
+## Resultado
+
+A busca por padrões de chaves privadas, tokens GitHub, credenciais de nuvem, chaves de API, JWT, URLs com senha, atribuições de credenciais, CPF, e-mails e caminhos de diretórios pessoais não encontrou ocorrências nos arquivos do projeto. A leitura do conteúdo confirmou cenários fictícios. As imagens mostram apenas a interface da demonstração e contêm somente chunks PNG de imagem, sem EXIF ou metadados textuais.
+
+O histórico inicial continha uma identidade automática do computador no autor do commit. Ela foi substituída antes da publicação pelo nome público do autor e pelo endereço noreply da conta GitHub. O commit antigo não será enviado.
+
+A demonstração mantém o nome profissional do autor de forma intencional. As URLs apontam para documentação pública, registro oficial de pacotes, exemplos ou loopback. A evidência do Ollama contém somente pergunta, fonte e resposta sintéticas e o nome de um modelo utilizado.
+
+## Exclusões do envio
+
+`.venv`, `node_modules`, caches Python, arquivos de ambiente, chaves, bancos locais e logs são ignorados. Apenas os arquivos explicitamente versionados serão enviados; a pasta `.git` local não é um arquivo do site. Nenhuma credencial local será incluída. O Pages publicará somente a pasta `docs`.
+
+## Limites
+
+Revisão de conteúdo e busca por padrões não constituem garantia absoluta de ausência de segredo. Esta verificação não é auditoria de segurança de produção nem análise de vulnerabilidades de dependências. A publicação preserva as limitações funcionais já documentadas em `VALIDATION.md`.

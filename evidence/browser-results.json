@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "desktop: indicadores iniciais e screenshot",
+    "assistente: consulta e fonte POP-01",
+    "assistente: assunto sem fonte não inventa orientação",
+    "assistente local: erro de conexão é explícito",
+    "fila: aprovação, rejeição e atualização dos contadores",
+    "fila: entrada HTML permanece texto e exige aprovação",
+    "simulador: alteração de premissa recalcula resultado",
+    "governança: exportação JSON com eventos e dados sintéticos",
+    "celular: navegação, conteúdo e ausência de overflow global",
+    "caminho relativo: funciona em subpasta como no Pages"
+  ],
+  "errors": []
+}
